@@ -1,0 +1,35 @@
+---
+import Art from './ai_Art.astro';
+import Icon from './ai_Icon.astro';
+import RepoLink from './ai_RepoLink.astro';
+import {projects,url} from '../data/ai_content';
+const {all=false}=Astro.props;
+---
+<div class:list={['cards',{'single-project':projects.length===1,'project-pair':projects.length===2}]}>
+  {projects.slice(0,all?undefined:3).map(p=>
+    p.screens?.length ? <article class="app-card" data-app={p.slug} data-type={p.organization}>
+      <div class="app-info">
+        <div class="app-title">
+          {p.icon && <img width="64" height="64" src={p.icon} alt=""/>}
+          <h3>{p.title} <span lang="en">{p.nameEn}</span></h3>
+        </div>
+        <p>{p.summary}</p>
+        <div class="app-actions">
+          <a class="app-link" href={url('projects/'+p.slug)} aria-label={'查看项目 · '+p.title}>查看项目 <Icon name="arrow" size={17}/></a>
+          <RepoLink entry={p}/>
+        </div>
+      </div>
+      <div class="app-shots" aria-hidden="true">
+        {p.screens.slice(0,p.screenLayout==='landscape'?1:2).map(screen=><img src={screen.file} alt=""/>)}
+      </div>
+    </article> : <article class="card" data-type={p.organization}>
+      <a class="card-overview" href={url('projects/'+p.slug)}>
+        <div class="picture"><Art art={p.art}/></div>
+        <div class="kicker">{p.organization}<span></span>{p.period.split('.')[0]}</div>
+        <h3>{p.title}<Icon name="diagonal" size={18}/></h3>
+        <p>{p.summary}</p>
+      </a>
+      <RepoLink entry={p}/>
+    </article>
+  )}
+</div>

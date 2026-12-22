@@ -1,0 +1,56 @@
+---
+import Frame from '../components/ai_Frame.astro';
+import Signal from '../components/ai_Signal.astro';
+import Icon from '../components/ai_Icon.astro';
+import Cards from '../components/ai_Cards.astro';
+import Notes from '../components/ai_Notes.astro';
+import {site,papers,preprints,experience,url,projects,notes} from '../data/ai_content';
+---
+<Frame>
+  <section class="hero">
+    <div class="intro">
+      <h1>胡文超</h1>
+      <p><span class="topics">我关注语音唤醒、语音识别、</span><span class="topics">大模型推理加速、和3D手势重建；</span><br class="wide"/>曾就职于字节跳动 Seed、华为诺亚方舟实验室。</p>
+      <div class="actions">
+        <a class="primary" href={site.github} target="_blank" rel="noopener noreferrer"><Icon name="github" size={20}/>GitHub<Icon name="diagonal" size={14}/></a>
+        <a class="email" href={'mailto:'+site.email}><Icon name="mail" size={18}/>{site.email}</a>
+      </div>
+    </div>
+    <Signal/>
+  </section>
+  {projects.length > 0 && <section class="block" id="projects">
+    <div class="heading"><h2>{projects.length===1?'项目':'精选项目'}</h2>{projects.length>1 && <a class="more" href={url('projects')}>全部项目 <Icon name="arrow" size={17}/></a>}</div>
+    <Cards/>
+  </section>}
+  {notes.length > 0 && <section class="block" id="notes">
+    <div class="heading"><h2>技术文章</h2><a class="more" href={url('notes')}>全部文章 <Icon name="arrow" size={17}/></a></div>
+    <Notes/>
+  </section>}
+  <section class="block" id="papers">
+    <div class="heading"><h2>论文</h2></div>
+    {papers.map(({year,venue,title,authors,href,source,pdf})=>
+      <article class="paper">
+        <div class="journal"><time>{year}</time>{venue}</div>
+        <div lang="en"><h3><a href={href} target="_blank" rel="noopener noreferrer">{title}</a></h3><p><strong>Wenchao Hu</strong>, {authors}</p></div>
+        <div class="paper-links">
+          <a href={href} target="_blank" rel="noopener noreferrer" aria-label={venue+' '+year+' · '+source}>{source}<Icon name="diagonal" size={13}/></a>
+          {pdf && <a class="paper-pdf" href={'papers/'+pdf} type="application/pdf" target="_blank" rel="noopener noreferrer" aria-label={venue+' '+year+' · PDF'}><Icon name="document" size={15}/>PDF</a>}
+        </div>
+      </article>)}
+  </section>
+  <section class="block about" id="about">
+    <div>
+      <h2>关于我</h2>
+      <p>本科时，我在华中科技大学学习光通信，了解了光纤通信的基本原理和激光器的工作方式。</p>
+      <p>在新加坡南洋理工大学读博时，我主要研究二维拓扑绝缘体。</p>
+      <ul class="research">
+        <li>我设计并搭建了电磁拓扑泵，用它直接探测能带结构的拓扑特征。<a href={preprints.prx} target="_blank" rel="noopener noreferrer"><cite lang="en">Physical Review X</cite> · 2015 <Icon name="diagonal" size={13}/></a></li>
+        <li>我还在实验中实现了非厄米拓扑泵，揭示了非厄米性如何改变用于识别非平庸能带拓扑的典型实验信号。<a href={preprints.prb} target="_blank" rel="noopener noreferrer"><cite lang="en">Physical Review B</cite> · 2017 <Icon name="diagonal" size={13}/></a></li>
+      </ul>
+      <p>回国后，我在华为先做手机和手表的语音唤醒，后来转向流式语音识别。加入字节跳动 Seed 后，我负责维护语音大模型的训练框架，并深入研究了投机采样等推理加速方法。</p>
+      <p>现在，我在武汉学院任教，同时担任深圳随动智能的顾问，与团队一起研究手部姿势重建。我还与广州国家实验室的刘琳波教授合作，探索光学相干断层成像（OCT）在慢性阻塞性肺疾病（慢阻肺）预防中的应用。</p>
+      <a class="email" href={'mailto:'+site.email}><Icon name="mail" size={18}/>{site.email}</a>
+    </div>
+    <ol aria-label="工作与教育经历">{experience.map(([period,place,work])=><li><span class="period">{period}</span><div><h3>{place}</h3><p>{work}</p></div></li>)}</ol>
+  </section>
+</Frame>

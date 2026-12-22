@@ -1,0 +1,12 @@
+{
+  "name": "wenchao-hu-homepage",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=22.23.4" },
+  "scripts": {
+    "dev": "astro dev --config ai_astro.config.mjs",
+    "build": "astro build --config ai_astro.config.mjs",
+    "preview": "astro preview --config ai_astro.config.mjs"
+  },
+  "dependencies": { "astro": "7.5.2" }
+}

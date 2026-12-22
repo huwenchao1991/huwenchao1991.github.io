@@ -1,0 +1,49 @@
+---
+import Icon from './ai_Icon.astro';
+import {site,url,archives} from '../data/ai_content';
+import ui from '../scripts/ai_ui.js?raw';
+import '../styles/site.css';
+const {title='',description=site.summary,active='home',root='./'}=Astro.props;
+const links=[['home','首页'],...archives.map(({id,label})=>[id,label]),['papers','论文'],['about','关于']];
+const home=active==='home'?'':root+url('index');
+const address=new URL(Astro.url.pathname.replace(/index\.html$/, ''), Astro.site);
+---
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content={description}/>
+  <title>{title ? title+' · 胡文超' : '胡文超 · Wenchao Hu'}</title>
+  <link rel="canonical" href={address}/>
+  <link rel="icon" type="image/svg+xml" href={root+'mark.svg'}/>
+  <script is:inline>try{if(localStorage.getItem('wh-scheme')==='dark') document.documentElement.dataset.scheme='dark'}catch{}</script>
+</head>
+<body id="home">
+  <a class="skip" href="#content">跳到正文</a>
+  <header class="top">
+    <div class="wrap bar">
+      <a class="brand" href={home+'#home'} aria-label="胡文超的首页">
+        <svg viewBox="0 0 36 34" width="36" height="34" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="3.7" stroke-linecap="round">
+          <path d="M3 14v6M9 9v16M15 3v28M27 10v14M33 15v4"/><path d="M21 6v22" stroke="var(--orange)"/>
+        </svg>
+        Wenchao Hu
+      </a>
+      <nav id="navigation" aria-label="主导航">
+        {links.map(([id,name])=><a data-section={id} aria-current={active===id?'location':undefined} href={home+'#'+id}>{name}</a>)}
+      </nav>
+      <div class="tools">
+        <button type="button" class="theme round" aria-label="切换深色模式"><Icon name="moon" size={20}/><Icon name="sun" size={21}/></button>
+        <button type="button" class="menu round" aria-label="展开导航" aria-expanded="false" aria-controls="navigation"><Icon name="menu" size={21}/><Icon name="close" size={21}/></button>
+      </div>
+    </div>
+  </header>
+  <main class="wrap" id="content"><slot/></main>
+  <footer class="wrap"><span>© {new Date().getFullYear()} Wenchao Hu</span>
+    <a href={site.github} target="_blank" rel="noopener noreferrer">GitHub <Icon name="diagonal" size={13}/></a>
+    <a href={'mailto:'+site.email}>邮箱 <Icon name="diagonal" size={13}/></a>
+    <a class="return" href="#home">回到顶部 <Icon name="up" size={15}/></a>
+  </footer>
+  <script is:inline set:html={ui}></script>
+</body>
+</html>

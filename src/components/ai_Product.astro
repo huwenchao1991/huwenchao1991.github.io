@@ -1,0 +1,46 @@
+---
+import Frame from './ai_Frame.astro';
+import Icon from './ai_Icon.astro';
+import RepoLink from './ai_RepoLink.astro';
+import {site,projects,url} from '../data/ai_content';
+const {entry}=Astro.props;
+const {Content}=entry;
+const single=projects.length===1;
+const back=single?'../'+url('index')+'#projects':'../'+url('projects');
+const contact='mailto:'+site.email+'?subject='+encodeURIComponent('关于'+entry.title);
+---
+<Frame title={entry.title+' · '+entry.nameEn} description={entry.summary} root="../" active="projects">
+  <article class:list={['product',entry.screenLayout]}>
+    <a class="more" href={back}><Icon name="back" size={16}/>{single?'返回主页':'所有项目'}</a>
+    <div class="product-grid">
+      <header class="product-header">
+        <div class="app-title">
+          <img width="82" height="82" src={'../'+entry.icon} alt=""/>
+          <h1>{entry.title} <span lang="en">{entry.nameEn}</span></h1>
+        </div>
+        <div class="product-meta">{entry.category} <span>·</span> v{entry.version}</div>
+        <p>{entry.summary}</p>
+        <div class="product-actions">
+          <RepoLink entry={entry} primary/>
+          <a class={entry.github?'email':'primary'} href={contact}><Icon name="mail" size={17}/>联系我</a>
+        </div>
+        <small>{entry.platform}</small>
+      </header>
+      <aside class="showcase" data-app={entry.slug} aria-label="应用截图">
+        <div class="gallery" role="group" aria-label={'选择'+entry.title+'界面'}>
+          {entry.screens.map((screen:{name:string;file:string;alt:string},i:number)=>
+            <>
+              <input type="radio" name="screen" id={'screen-'+i} checked={i===0}/>
+              <label for={'screen-'+i}>{screen.name}</label>
+              <a class="app-screen" href={'../'+screen.file} target="_blank" rel="noopener noreferrer" aria-label={'查看'+screen.name+'原图'}>
+                <img src={'../'+screen.file} alt={screen.alt}/>
+              </a>
+            </>
+          )}
+        </div>
+        <p>截图使用示例数据，点击图片可查看原图。</p>
+      </aside>
+      <div class="prose"><Content/></div>
+    </div>
+  </article>
+</Frame>

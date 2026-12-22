@@ -1,0 +1,9 @@
+---
+import Icon from './ai_Icon.astro';
+import signal from '../scripts/ai_signal.js?raw';
+---
+<div class="signal" aria-label="动态声波图">
+  <canvas width="1240" height="750" aria-hidden="true"></canvas>
+  <button type="button" class="signal-toggle round" aria-label="暂停声波"><Icon name="pause" size={14}/><Icon name="play" size={13}/></button>
+</div>
+<script is:inline set:html={signal}></script>

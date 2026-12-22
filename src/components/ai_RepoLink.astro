@@ -1,0 +1,12 @@
+---
+import Icon from './ai_Icon.astro';
+interface Props {
+  entry: { title: string; github?: string };
+  primary?: boolean;
+}
+const {entry,primary=false}=Astro.props;
+---
+{entry.github && <a class:list={['repo-link',{primary}]} href={entry.github}
+  target="_blank" rel="noopener noreferrer" aria-label={entry.title+' 的 GitHub 仓库（新标签页）'}>
+  <Icon name="github" size={primary?19:17}/>GitHub<Icon name="diagonal" size={14}/>
+</a>}

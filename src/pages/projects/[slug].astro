@@ -1,0 +1,13 @@
+---
+import Article from '../../components/ai_Article.astro';
+import Product from '../../components/ai_Product.astro';
+import { projects } from '../../data/ai_content';
+export function getStaticPaths(){
+  return projects.map((entry,i,all)=>({
+    params:{slug:entry.slug},props:{entry,next:all.length>1 && all[(i+1)%all.length]}
+  }));
+}
+---
+{Astro.props.entry.screens?.length
+  ? <Product entry={Astro.props.entry}/>
+  : <Article {...Astro.props} section="projects"/>}

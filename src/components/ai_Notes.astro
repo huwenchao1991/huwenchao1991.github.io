@@ -1,0 +1,14 @@
+---
+import {notes,url} from '../data/ai_content';
+import Icon from './ai_Icon.astro';
+const {all=false}=Astro.props;
+---
+<div class="notes-list">
+{notes.slice(0,all?undefined:3).map(n=>
+  <a class="note-row" href={url('notes/'+n.slug)}>
+    <span class="category">{n.category}</span>
+    <div><h3>{n.title}</h3><p>{n.summary}</p></div>
+    <Icon name="diagonal" size={19}/>
+  </a>
+)}
+</div>

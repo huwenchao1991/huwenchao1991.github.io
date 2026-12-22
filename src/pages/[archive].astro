@@ -1,0 +1,30 @@
+---
+import Frame from '../components/ai_Frame.astro';
+import Cards from '../components/ai_Cards.astro';
+import Notes from '../components/ai_Notes.astro';
+import Icon from '../components/ai_Icon.astro';
+import {archives,projects} from '../data/ai_content';
+
+export function getStaticPaths(){
+  return archives.map(({id,label})=>({params:{archive:id},props:{label}}));
+}
+const {archive}=Astro.params;
+const organizations=[...new Set(projects.map(p=>p.organization).filter(Boolean))];
+---
+<Frame title={Astro.props.label} active={archive}>
+  <section class="archive">
+    {archive==='projects' ? <>
+      <h1>全部项目</h1>
+      {organizations.length>1 && <div class="filters" role="group" aria-label="按项目来源筛选">
+        <button type="button" data-filter="all" aria-pressed="true">全部</button>
+        {organizations.map(org=><button type="button" data-filter={org} aria-pressed="false">{org}</button>)}
+      </div>}
+      <Cards all/>
+    </> : <>
+      <h1>技术文章</h1>
+      <label class="search"><Icon name="search"/><input id="search" type="search" placeholder="搜索标题、摘要或主题" aria-label="搜索文章"/></label>
+      <Notes all/>
+      <p class="empty" hidden role="status">没有匹配的文章，请尝试其他关键词。</p>
+    </>}
+  </section>
+</Frame>

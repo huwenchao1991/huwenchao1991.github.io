@@ -1,0 +1,23 @@
+---
+import Frame from './ai_Frame.astro';
+import Art from './ai_Art.astro';
+import Icon from './ai_Icon.astro';
+import RepoLink from './ai_RepoLink.astro';
+import {url} from '../data/ai_content';
+const {entry,next,section}=Astro.props;
+const {Content}=entry;
+const label=section==='projects'?'项目':'文章';
+---
+<Frame title={entry.title} description={entry.summary} root="../" active={section}>
+  <article class="reading">
+    <a class="more" href={'../'+url(section)}><Icon name="back" size={16}/>所有{label}</a>
+    <h1>{entry.title}</h1>
+    <div class="subtitle">{entry.organization||'胡文超'} <span>·</span> {entry.category}
+      {section==='projects' && <RepoLink entry={entry}/>}
+      {entry.period && <time>{entry.period}</time>}
+    </div>
+    {entry.art && <div class="banner"><Art art={entry.art}/></div>}
+    <div class="prose"><Content/></div>
+    {next&&<a class="next" href={'../'+url(section+'/'+next.slug)}>下一篇{label}<strong>{next.title}</strong><Icon name="arrow" size={17}/></a>}
+  </article>
+</Frame>
